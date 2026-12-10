@@ -24,6 +24,30 @@
           "value": "该问题考察三个或更多顶点在分别属于不同切换自同构轨道时，能否仍然实现两两之间的完美态转移。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound on C rules out graphs with fewer than three vertices and Figure 3 only covers a pair. The distinctness guard removes the diagonal cases and an off-diagonal transfer cannot occur at time zero.",
+        "correspondence": {
+          "conclusion": "Each ordered pair in the subset admits perfect state transfer at a real time and lies in distinct switching-automorphism orbits.",
+          "correspondence": "Orthogonality identifies signed basis-vector transfer with the absolute row-b, column-a entry condition. Signed permutation congruence gives the entrywise identity in Switches.",
+          "definitions": "Sections 1 and 3 and Lemma 2.1 supply the real skew adjacency, real orthogonal evolution, signed transfer phase and signed-permutation automorphism definitions.",
+          "hypotheses": "The existential witness has a finite simple unweighted oriented graph and a subset of at least three vertices. Only distinct selected vertex pairs are tested.",
+          "reviewer": "site-review-wl09BYexUwUHaV7nqOZYgNhLaBRUZEYWZrtpCTCymiM",
+          "scope": "The original question concerns a subset and allows pair-dependent times. Song Corollary 6.9 supplies a connected example with a complete class of size three, which gives the required subset.",
+          "source_statement": "Godsil and Lato arXiv:2002.04666v2 Section 8, page 16, asks its final existence question about multiple transfer without switching automorphisms. Section 4, page 6, specifies the nontrivial subset size."
+        },
+        "dependencies": "The target imports Mathlib and defines all three mathematical predicates locally. Its Lean source contains the existence proposition and no claim of an accepted formal proof.",
+        "domains": "Graph indices lie in Fin n for a natural number n, adjacency matrices and times are real, and C is a finite subset of the indices.",
+        "evidence": {
+          "audit_sha256": "5404bd69d756e189012560ca3f0e0a5b458d5ae97a14e73eeee79adf1228a47e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0a3514fc9845f87838eec15a5ec10321c3299961a0a9f22a5841af1d4169755a"
+        },
+        "nonvacuity": "The subset has at least three elements, so universally quantified distinct pairs exist. The written construction in Song Corollary 6.9 supplies an example satisfying both predicates for those pairs.",
+        "preparer": "site-publication-cf9b6f48dc78b7f5574e373f48c0f4bcdd4f2a3b",
+        "reviewer": "site-review-wl09BYexUwUHaV7nqOZYgNhLaBRUZEYWZrtpCTCymiM",
+        "source_sha256": "b49de5728a213f270be271918470684728edfe0fbaf8f6e202bedbc0553105e0",
+        "target_digest": "7a87181ab2969db94dc4d15c4a546e554eb82ac03ad7b8651fa4a45d121d34b9"
+      },
       "source": {
         "authors": [
           "Chris Godsil",
@@ -35,7 +59,7 @@
         "revision": "cf9b6f48dc78b7f5574e373f48c0f4bcdd4f2a3b",
         "sha256": "b49de5728a213f270be271918470684728edfe0fbaf8f6e202bedbc0553105e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a87181ab2969db94dc4d15c4a546e554eb82ac03ad7b8651fa4a45d121d34b9"
     }
   }
