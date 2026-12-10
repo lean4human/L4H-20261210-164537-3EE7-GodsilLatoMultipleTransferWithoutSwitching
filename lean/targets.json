@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164537-3EE7-GodsilLatoMultipleTransferWithoutSwitching",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite simple unweighted oriented graph and a vertex subset $C$ with $|C|\\geq 3$ such that for every ordered pair of distinct vertices $a,b\\in C$, there is perfect state transfer from $a$ to $b$ at some real time and no switching automorphism sends $a$ to $b$?",
+          "title": "Godsil and Lato’s question on multiple perfect state transfer between vertices unrelated by switching automorphisms",
+          "value": "The question asks whether pairwise perfect state transfer among at least three vertices can occur even when each pair belongs to distinct switching-automorphism orbits."
+        },
+        "zh": {
+          "statement": "是否存在有限简单无权有向图及其顶点子集 $C$，使得 $|C|\\geq 3$，且对 $C$ 中由不同顶点构成的每个有序对 $(a,b)$，都在某个实数时刻发生从 $a$ 到 $b$ 的完美态转移，并且不存在把 $a$ 映到 $b$ 的切换自同构？",
+          "title": "Godsil 与 Lato 关于不同切换自同构轨道间多重完美态转移的问题",
+          "value": "该问题考察三个或更多顶点在分别属于不同切换自同构轨道时，能否仍然实现两两之间的完美态转移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chris Godsil",
+          "Sabrina Lato"
+        ],
+        "locator": "arXiv:2002.04666v2, §8, p. 16, final question. The subset convention and the nontrivial size threshold come from §4, p. 6. See §1 and §3 for the walk and switching conventions.",
+        "path": "README.md",
+        "prior_credit": "Godsil and Lato posed the question and gave a transferring pair in Figure 3. Xingkun Song answered the multiple-transfer question affirmatively in arXiv:2610.08333v1, Corollary 6.9, by constructing a connected oriented graph with a complete transfer class of each size $k\\geq 2$ and no switching automorphism relating distinct class vertices. Taking $k=3$ and applying Lemma 2.2 gives the required subset.",
+        "revision": "cf9b6f48dc78b7f5574e373f48c0f4bcdd4f2a3b",
+        "sha256": "b49de5728a213f270be271918470684728edfe0fbaf8f6e202bedbc0553105e0"
+      },
+      "state": "preparing",
+      "target_digest": "7a87181ab2969db94dc4d15c4a546e554eb82ac03ad7b8651fa4a45d121d34b9"
+    }
+  }
 }
