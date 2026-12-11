@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each pair of distinct vertices admits at most one arc. The real skew-symmetric adjacency matrix $A$ has zero diagonal. For distinct vertices $x,y$, its entry $A_{xy}$ is $1$ for an arc from $x$ to $y$, $-1$ for the opposite arc, and $0$ without an edge.",
+      "id": "oriented-adjacency",
+      "lean_fragment": "  (∀ a, A a a = 0) ∧\n  (∀ a b, A b a = -A a b) ∧\n  ∀ a b, A a b = 0 ∨ A a b = 1 ∨ A a b = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite simple unweighted oriented graph and a vertex subset $C$ with $|C|\\geq 3$ such that for every ordered pair of distinct vertices $a,b\\in C$",
+      "id": "existential-subset",
+      "lean_fragment": "  ∃ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (C : Finset (Fin n)),\n    GodsilLato.IsOrientedAdjacency A ∧ 3 ≤ C.card ∧\n      ∀ a ∈ C, ∀ b ∈ C, a ≠ b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $U(t)=\\exp(tA)$ for $t\\in\\mathbb R$ and write $e_a$ for the coordinate vector at $a$. Perfect state transfer from $a$ to $b$ at time $t$ means $U(t)e_a=\\pm e_b$, equivalently $|U(t)_{ba}|=1$. The time may depend on the pair.",
+      "id": "walk-and-transfer",
+      "lean_fragment": "  ∃ t : ℝ, ‖(NormedSpace.exp (t • A)) b a‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A switching automorphism is a signed permutation matrix $M$ with $M^{\\mathsf T}AM=A$. It sends $a$ to $b$ when $Me_a=\\pm e_b$.",
+      "id": "switching-definition",
+      "lean_fragment": "  ∃ (σ : Equiv.Perm (Fin n)) (s : Fin n → ℝ),\n    σ a = b ∧ (∀ x, s x = 1 ∨ s x = -1) ∧\n      ∀ x y, A (σ x) (σ y) = s x * s y * A x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is perfect state transfer from $a$ to $b$ at some real time and no switching automorphism sends $a$ to $b$?",
+      "id": "joint-pairwise-condition",
+      "lean_fragment": "        GodsilLato.HasPST A a b ∧ ¬ GodsilLato.Switches A a b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf9b6f48dc78b7f5574e373f48c0f4bcdd4f2a3b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the finite oriented-graph existence question through a real skew adjacency matrix, a vertex subset and pairwise conditions on the evolution and signed permutations.",
+      "credit": "Chris Godsil and Sabrina Lato posed the question in Section 8. Xingkun Song answered it affirmatively in Corollary 6.9 of arXiv:2610.08333v1, using a complete transfer class of size three.",
+      "motivation": "The question asks whether perfect state transfer among at least three selected vertices can coexist with those vertices lying in distinct switching-automorphism orbits.",
+      "statement": "Does there exist a finite simple unweighted oriented graph and a vertex subset $C$ with $|C|\\geq 3$ such that for every ordered pair of distinct vertices $a,b\\in C$, there is perfect state transfer from $a$ to $b$ at some real time and no switching automorphism sends $a$ to $b$?",
+      "title": "Godsil and Lato’s question on multiple perfect state transfer between vertices unrelated by switching automorphisms"
+    },
+    "zh": {
+      "contribution": "Lean 目标用实斜对称邻接矩阵、有限顶点子集和逐对条件，表达原论文关于转移演化与切换自同构的存在性问题。",
+      "credit": "Chris Godsil 与 Sabrina Lato 在第 8 节提出该问。Xingkun Song 在 arXiv:2610.08333v1 推论 6.9 中给出肯定书面答案，取大小为三的完整转移类即可。",
+      "motivation": "这个问题考察至少三个分属不同切换自同构轨道的顶点，能否在同一个有向图中仍然两两实现完美态转移。",
+      "statement": "是否存在有限简单无权有向图及其顶点子集 $C$，使得 $|C|\\geq 3$，且对 $C$ 中由不同顶点构成的每个有序对 $(a,b)$，都在某个实数时刻发生从 $a$ 到 $b$ 的完美态转移，并且不存在把 $a$ 映到 $b$ 的切换自同构？",
+      "title": "Godsil 与 Lato 关于不同切换自同构轨道间多重完美态转移的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164537-3EE7-GodsilLatoMultipleTransferWithoutSwitching",
+  "review_scope": {
+    "boundary_cases": "The bound on C rules out graphs with fewer than three vertices and Figure 3 only covers a pair. The distinctness guard removes the diagonal cases and an off-diagonal transfer cannot occur at time zero.",
+    "correspondence": {
+      "conclusion": "Each ordered pair in the subset admits perfect state transfer at a real time and lies in distinct switching-automorphism orbits.",
+      "correspondence": "Orthogonality identifies signed basis-vector transfer with the absolute row-b, column-a entry condition. Signed permutation congruence gives the entrywise identity in Switches.",
+      "definitions": "Sections 1 and 3 and Lemma 2.1 supply the real skew adjacency, real orthogonal evolution, signed transfer phase and signed-permutation automorphism definitions.",
+      "hypotheses": "The existential witness has a finite simple unweighted oriented graph and a subset of at least three vertices. Only distinct selected vertex pairs are tested.",
+      "reviewer": "site-review-wl09BYexUwUHaV7nqOZYgNhLaBRUZEYWZrtpCTCymiM",
+      "scope": "The original question concerns a subset and allows pair-dependent times. Song Corollary 6.9 supplies a connected example with a complete class of size three, which gives the required subset.",
+      "source_statement": "Godsil and Lato arXiv:2002.04666v2 Section 8, page 16, asks its final existence question about multiple transfer without switching automorphisms. Section 4, page 6, specifies the nontrivial subset size."
+    },
+    "dependencies": "The target imports Mathlib and defines all three mathematical predicates locally. Its Lean source contains the existence proposition and no claim of an accepted formal proof.",
+    "domains": "Graph indices lie in Fin n for a natural number n, adjacency matrices and times are real, and C is a finite subset of the indices.",
+    "nonvacuity": "The subset has at least three elements, so universally quantified distinct pairs exist. The written construction in Song Corollary 6.9 supplies an example satisfying both predicates for those pairs.",
+    "preparer": "site-publication-cf9b6f48dc78b7f5574e373f48c0f4bcdd4f2a3b",
+    "reviewer": "site-review-wl09BYexUwUHaV7nqOZYgNhLaBRUZEYWZrtpCTCymiM",
+    "source_sha256": "b49de5728a213f270be271918470684728edfe0fbaf8f6e202bedbc0553105e0",
+    "target_digest": "7a87181ab2969db94dc4d15c4a546e554eb82ac03ad7b8651fa4a45d121d34b9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chris Godsil",
+      "Sabrina Lato"
+    ],
+    "locator": "arXiv:2002.04666v2, §8, p. 16, final question. The subset convention and the nontrivial size threshold come from §4, p. 6. See §1 and §3 for the walk and switching conventions.",
+    "path": "README.md",
+    "prior_credit": "Godsil and Lato posed the question and gave a transferring pair in Figure 3. Xingkun Song answered the multiple-transfer question affirmatively in arXiv:2610.08333v1, Corollary 6.9, by constructing a connected oriented graph with a complete transfer class of each size $k\\geq 2$ and no switching automorphism relating distinct class vertices. Taking $k=3$ and applying Lemma 2.2 gives the required subset.",
+    "revision": "cf9b6f48dc78b7f5574e373f48c0f4bcdd4f2a3b",
+    "sha256": "b49de5728a213f270be271918470684728edfe0fbaf8f6e202bedbc0553105e0"
+  },
+  "source_digest": "b49de5728a213f270be271918470684728edfe0fbaf8f6e202bedbc0553105e0",
+  "sources": {
+    "README.md": {
+      "sha256": "b49de5728a213f270be271918470684728edfe0fbaf8f6e202bedbc0553105e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.Operator\n\n/-- The real skew adjacency matrix of a finite simple unweighted oriented graph. -/\ndef GodsilLato.IsOrientedAdjacency {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ a, A a a = 0) ∧\n  (∀ a b, A b a = -A a b) ∧\n  ∀ a b, A a b = 0 ∨ A a b = 1 ∨ A a b = -1\n\n/-- Perfect state transfer from a to b under the skew-adjacency evolution.\nFor a skew adjacency matrix, the evolution is orthogonal. -/\ndef GodsilLato.HasPST {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (a b : Fin n) : Prop :=\n  ∃ t : ℝ, ‖(NormedSpace.exp (t • A)) b a‖ = 1\n\n/-- A signed permutation commuting with A sends a to b on coordinate lines. -/\ndef GodsilLato.Switches {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (a b : Fin n) : Prop :=\n  ∃ (σ : Equiv.Perm (Fin n)) (s : Fin n → ℝ),\n    σ a = b ∧ (∀ x, s x = 1 ∨ s x = -1) ∧\n      ∀ x y, A (σ x) (σ y) = s x * s y * A x y\n\n/-- Godsil and Lato, Section 8, final question. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (C : Finset (Fin n)),\n    GodsilLato.IsOrientedAdjacency A ∧ 3 ≤ C.card ∧\n      ∀ a ∈ C, ∀ b ∈ C, a ≠ b →\n        GodsilLato.HasPST A a b ∧ ¬ GodsilLato.Switches A a b\n",
+    "state": "preparing",
+    "target_digest": "7a87181ab2969db94dc4d15c4a546e554eb82ac03ad7b8651fa4a45d121d34b9"
+  },
+  "target_id": "proposition"
+}

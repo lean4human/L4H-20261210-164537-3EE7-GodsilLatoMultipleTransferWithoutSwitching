@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero entry encodes absence of an edge, and diagonal zeros exclude loops independently of orientation.",
+      "clause": "oriented-adjacency",
+      "conclusion": "Every eligible skew matrix gives an oriented graph by inserting the arc x to y exactly when A x y is one.",
+      "definitions": "Each nonzero opposite entry pair encodes one oriented edge, with sign plus one at its ordered tail-to-head entry.",
+      "dependencies": "Matrix and Fin are available through Mathlib, and the graph encoding requires only its real entries.",
+      "hypotheses": "The matrix is real and square on the finite vertex type Fin n, and the original graph is simple and unweighted.",
+      "nonvacuity": "Every finite simple unweighted oriented graph gives the required matrix by labeling its vertices with Fin n.",
+      "quantifiers": "For every vertex the diagonal is zero, and the sign rule and coefficient restrictions hold for every indexed pair.",
+      "scope_and_credit": "Godsil and Lato define the real skew adjacency convention in Section 1, and Song uses H equal to i times A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cardinal bound excludes orders zero, one and two, and the distinctness guard excludes diagonal pairs.",
+      "clause": "existential-subset",
+      "conclusion": "The positive existence proposition demands both the transfer and orbit conditions for all selected distinct pairs.",
+      "definitions": "Fin n labels every vertex of one finite graph, and Finset membership and cardinality encode an ordinary vertex subset.",
+      "dependencies": "The adjacency, transfer and switching predicates are defined in this target using Mathlib data.",
+      "hypotheses": "The witness has at least three distinct selected vertices and its matrix satisfies the oriented adjacency conditions.",
+      "nonvacuity": "Any selected subset of size three has six ordered pairs of distinct members, each covered by the target.",
+      "quantifiers": "The graph and subset are chosen existentially before universal quantification over ordered pairs of distinct members.",
+      "scope_and_credit": "Godsil and Lato Section 4 identifies the nontrivial subset size and Section 8 asks the positive existence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real times include both signs, and the identity at time zero cannot transfer between distinct coordinate lines.",
+      "clause": "walk-and-transfer",
+      "conclusion": "An absolute entry of one in row b forces every other entry of column a to vanish, giving the stated signed transfer.",
+      "definitions": "The exponential is of the scalar multiple of the skew matrix, and its entry b a is row b and column a.",
+      "dependencies": "The target uses the Mathlib matrix exponential under the operator norm scope and the real entry norm.",
+      "hypotheses": "A real skew matrix has real orthogonal exponential, so every column has Euclidean norm one at every real time.",
+      "nonvacuity": "At distinct vertices the transfer condition requires an actual off-diagonal entry of absolute value one.",
+      "quantifiers": "Each ordered pair has its own existential real time, which is quantified within the pairwise condition.",
+      "scope_and_credit": "Godsil and Lato Section 1 defines the walk and Lemma 2.1 gives the sign, while Song Lemma 2.2 supplies all ordered pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is an allowed switching automorphism and fixes every vertex, which explains the distinctness guard.",
+      "clause": "switching-definition",
+      "conclusion": "The condition σ a = b is exactly the requirement that the signed permutation send the line at a to the line at b.",
+      "definitions": "Writing M e_x as s(x) e_{σ(x)} translates the congruence equation into the entrywise identity in Lean.",
+      "dependencies": "The coordinate calculation uses signed orthogonality, so preserving A by congruence is equivalent to commuting with A.",
+      "hypotheses": "All entries of the sign function are plus or minus one, and the preservation identity holds for every matrix entry.",
+      "nonvacuity": "The sign function and permutation may vary over the full graph, including vertices outside the selected subset.",
+      "quantifiers": "For a given pair the predicate quantifies over a global vertex permutation and a sign at every vertex.",
+      "scope_and_credit": "Godsil and Lato Section 3 defines switching automorphisms by monomial matrices with diagonal signs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exclusion is between distinct selected vertices even if the graph admits switching automorphisms fixing them.",
+      "clause": "joint-pairwise-condition",
+      "conclusion": "The conjunction asserts transfer between vertices in different switching-automorphism orbits for every selected distinct pair.",
+      "definitions": "Negating Switches excludes every signed permutation preserving the matrix and carrying the first coordinate line to the second.",
+      "dependencies": "The target combines its two defined predicates with Lean conjunction and negation, and it imports no written result as an axiom.",
+      "hypotheses": "The graph and subset meet the earlier conditions and the pair consists of distinct members of that one subset.",
+      "nonvacuity": "Song Corollary 6.9 at class size three provides a written witness for the simultaneous transfer and exclusion conditions.",
+      "quantifiers": "The transfer and absence of a switch are required for the same arbitrary ordered distinct pair in the chosen subset.",
+      "scope_and_credit": "The final question belongs to Godsil and Lato, and Song supplies the later affirmative written answer in Corollary 6.9.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0a3514fc9845f87838eec15a5ec10321c3299961a0a9f22a5841af1d4169755a",
+  "repository": "lean4human/L4H-20261210-164537-3EE7-GodsilLatoMultipleTransferWithoutSwitching",
+  "reviewer_operation": "site-review-wl09BYexUwUHaV7nqOZYgNhLaBRUZEYWZrtpCTCymiM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact frozen README clauses cover the graph domain, subset and cardinality, ordered distinct-pair quantifier, real exponential transfer, signed permutation and joint exclusion. These match the five corresponding fragments of the frozen target. Godsil and Lato Sections 1, 3 and 4 and Lemma 2.1 specify the conventions used in the final question of Section 8. Song Section 1 confirms the pairwise reading, and Corollary 6.9 at class size three with Lemma 2.2 is the complete later written answer. The witness adds connectivity and completeness while satisfying the original subset formulation.",
+  "source_digest": "b49de5728a213f270be271918470684728edfe0fbaf8f6e202bedbc0553105e0",
+  "target_id": "proposition"
+}
